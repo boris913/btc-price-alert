@@ -8,10 +8,14 @@ export class SimulationService {
   private enabled: boolean;
 
   constructor(private configService: ConfigService) {
-    this.enabled = this.configService.get<boolean>('simulation.enabled', false);
-    this.simulatedPrice = this.configService.get<number>('simulation.price', 50000);
+    const enabledRaw = this.configService.get('SIMULATION_ENABLED');
+    
+    this.enabled = enabledRaw === 'true' || enabledRaw === true;
+  
+    this.simulatedPrice = this.configService.get<number>('SIMULATION_PRICE', 50000);
+  
     if (this.enabled) {
-      this.logger.warn(`🔧 SIMULATION MODE ENABLED – using fixed price: $${this.simulatedPrice}`);
+      this.logger.warn(`🔧 MODE SIMULATION ACTIF (via .env) – Prix fixé à : $${this.simulatedPrice}`);
     }
   }
 

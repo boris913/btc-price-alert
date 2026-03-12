@@ -7,6 +7,10 @@ async function bootstrap(): Promise<void> {
     logger: ['log', 'warn', 'error', 'debug', 'verbose'],
   });
 
+  // ── Enable CORS ─────────────────────────────────────────────────────────────
+  // Cela permet à ton frontend (React, Vue, etc.) de communiquer avec ton API
+  app.enableCors();
+  
   // ── Global pipes ───────────────────────────────────────────────────────────
   app.useGlobalPipes(
     new ValidationPipe({
