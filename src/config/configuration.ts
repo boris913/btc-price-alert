@@ -46,14 +46,16 @@ export default () => ({
 
   mail: {
     recipient: process.env.MAIL_RECIPIENT ?? 'alerts@example.com',
-    from: process.env.MAIL_FROM ?? 'btc-alerts@example.com',
-    logOnly: process.env.MAIL_LOG_ONLY === 'true',
-    smtp: {
-      host: process.env.SMTP_HOST ?? '',
-      port: parseInt(process.env.SMTP_PORT ?? '587', 10),
-      secure: process.env.SMTP_SECURE === 'true',
-      user: process.env.SMTP_USER ?? '',
-      pass: process.env.SMTP_PASS ?? '',
+    from:
+      process.env.MAIL_FROM ??
+      `BTC Alerts <btc-alerts@${process.env.MAILGUN_DOMAIN ?? 'example.com'}>`,
+    logOnly: process.env.MAIL_LOG_ONLY !== 'false', // default true unless explicitly set to 'false'
+
+    mailgun: {
+      apiKey: process.env.MAILGUN_API_KEY ?? '',
+      domain: process.env.MAILGUN_DOMAIN ?? '',
+      // 'us' (default) or 'eu' — controls which Mailgun base URL is used
+      region: process.env.MAILGUN_REGION ?? 'us',
     },
   },
 });
